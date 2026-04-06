@@ -30,10 +30,18 @@ taskItems.forEach((item) => {
 var taskLists = [notStartedList, inProgressList, doneList];
 
 taskLists.forEach((taskList) => {
-  taskList.addEventListener("dragover", (e) => e.preventDefault());
+  taskList.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    const afterElement = getDragAfterElement(taskList, e.clientY);
+
+    if (afterElement) {
+      taskList.insertBefore(draggedItem, afterElement);
+    } else { // if the mouse is not over any of the task items (under them all).
+      taskList.appendChild(draggedItem);
+    }
+  });
   taskList.addEventListener("drop", () => {
     if (draggedItem) {
-      taskList.appendChild(draggedItem);
       draggedItem.classList.remove("dragging");
       updateTasksListCounts();
       draggedItem = null;
@@ -55,19 +63,20 @@ function getDragAfterElement(elementsContainer, clientY) {
   ];
 
   // accumulator: (result of previous iterations), currentValue: (current iteration).
-  // .reduce(( accumulator , currentValue) => { ... }, { initialValue }); 
+  // .reduce(( accumulator , currentValue) => { ... }, { initialValue });
   // will return the element that is closest to the mouse.
   let closestElement = draggableElements.reduce(
     (previousClosestElement, currentElement) => {
       // getBoundingClientRect() returns a DOMRect object which provides information
-      //  about the size of an element and its position relative to the viewport (visible area of the document).
+      // about the size of an element and its position relative to the viewport (visible area of the document).
       const box = currentElement.getBoundingClientRect();
-      // offset is the distance from the top of the element to the mouse.
-      const offset = clientY - box.top - box.height / 2;  // box.top - box.height / 2 => the middle of the element from the top.
 
-      if (offset < 0 && offset > previousClosestElement.offset) { // to get the element that is closest to the mouse.
+      // offset is the distance from the middle of the element to the mouse.
+      const offset = clientY - box.top - box.height / 2; // box.top - box.height / 2 => the middle of the element from the top.
+      if (offset < 0 && offset > previousClosestElement.offset) {
+        // to get the element that is closest to the mouse.
         return { offset: offset, element: currentElement }; // closestElement = { offset: offset, element: element }
-      } else {
+      } else { // if the mouse is under the current element.
         return previousClosestElement;
       }
     },

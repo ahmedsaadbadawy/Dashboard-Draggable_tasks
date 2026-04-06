@@ -48,7 +48,7 @@
                         <h2>Drag and Drop</h2>
                         <p class="text-xs text-gray-500  md:max-w-1/4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad, a quidem. Quis non magni dignissimos. Omnis.</p>
                     </div>
-                    <div class="drap-drop-container-lists grid grid-cols-3 gap-4">
+                    <div class="drap-drop-container-lists grid min-[900px]:grid-cols-2 lg:grid-cols-3 gap-4">
                         <div class="not-started p-2 rounded-xl bg-[#212121] min-h-40">
                             <div class="flex items-center gap-2 mb-4">
                                 <div class="label flex p-1 px-2 bg-[#64635e] rounded-full items-center w-fit gap-2 ">
@@ -57,7 +57,7 @@
                                 </div>
                                 <span class="not-started-items-count text-white text-xs">0</span>
                             </div>
-                            <ul class="flex flex-col gap-2 min-h-full" id="not-started-zone">
+                            <ul class="flex flex-col gap-2 min-h-full" id="not-started-list">
                                 <li draggable="true" class="cursor-grab task-item w-full p-4 border border-white/20 text-white rounded-xl">
                                     <h2 class="mb-2">Lorem ipsum dolor sit.</h2>
                                     <div class="flex items-center gap-2">
@@ -89,7 +89,7 @@
                                 </div>
                                 <span class="in-progress-items-count text-white text-xs">0</span>
                             </div>
-                            <ul class="flex flex-col gap-2 min-h-full" id="in-progress-zone"></ul>
+                            <ul class="flex flex-col gap-2 min-h-full" id="in-progress-list"></ul>
                         </div>
                         <div class="done p-2 rounded-xl bg-[#1c211d] min-h-40">
                             <div class="flex items-center gap-2 mb-4">
@@ -99,7 +99,7 @@
                                 </div>
                                 <span class="done-items-count text-white text-xs">0</span>
                             </div>
-                            <ul class="flex flex-col gap-2 min-h-full" id="done-zone"></ul>
+                            <ul class="flex flex-col gap-2 min-h-full" id="done-list"></ul>
                         </div>
                     </div>
                 </div>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <title>Dashboard</title>
+    </head>
+    <body>
+        <!-- <header class="py-4">
+        <div class="container flex justify-center gap-2">
+            <a href="./index.html" class="capitalize ">Home</a>
+            <a href="./dashboard.html" class="capitalize">dashboard</a>
+        </div>
+    </header> -->
+
+        <main class="h-screen bg-gray-100 p-2 flex gap-2">
+            <aside class="bg-white border border-black/10 h-full w-60 shadow-2xl rounded-2xl p-2">
+                <div class="logo flex items-center gap-1 mb-8">
+                    <div class="image-logo w-10 h-10 border border-black/10 rounded-xl">
+                        <img src="./public/assets/images/2.png" alt="" />
+                    </div>
+                    <div class="logo-text">
+                        <h2 class="text-sm uppercase leading-none">Dashboard</h2>
+                        <p class="text-xs text-gray-500">Lorem ipsum dolor sit.</p>
+                    </div>
+                </div>
+                <ul>
+                    <li>
+                        <a href="./index.html" class="capitalize">users list</a>
+                    </li>
+                </ul>
+            </aside>
+            <section class="bg-white border border-black/10 h-full flex-1 rounded-2xl">
+                <div class="main-header py-4 p-2 border-b border-black/10 flex items-center gap-2">
+                    <div class="toggle-menu w-8 h-8 border border-black/10 rounded-lg cursor-pointer flex items-center justify-center">
+                        <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+                            stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"></path>
+                            <path d="M9 4v16"></path>
+                            <path d="M14 10l2 2l-2 2"></path>
+                        </svg>
+                    </div>
+                    <h3>Dashboard</h3>
+                </div>
+                <div class="drap-drop-container p-2 py-4">
+                    <div class="drag-drop-header mb-4">
+                        <h2>Drag and Drop</h2>
+                        <p class="text-xs text-gray-500  md:max-w-1/4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad, a quidem. Quis non magni dignissimos. Omnis.</p>
+                    </div>
+                    <div class="drap-drop-container-lists grid grid-cols-3 gap-4">
+                        <div class="not-started p-2 rounded-xl bg-[#212121] min-h-40">
+                            <div class="flex items-center gap-2 mb-4">
+                                <div class="label flex p-1 px-2 bg-[#64635e] rounded-full items-center w-fit gap-2 ">
+                                    <div class="w-2 h-2  bg-[#8e8b86] rounded-full"></div>
+                                    <span class="text-xs text-white">Not Started</span>
+                                </div>
+                                <span class="not-started-items-count text-white text-xs">0</span>
+                            </div>
+                            <ul class="flex flex-col gap-2 min-h-full" id="not-started-zone">
+                                <li draggable="true" class="cursor-grab task-item w-full p-4 border border-white/20 text-white rounded-xl">
+                                    <h2 class="mb-2">Lorem ipsum dolor sit.</h2>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-6 h-6 rounded-full bg-white"></div>
+                                        <span class="text-xs">Ahmed Mohamed 1</span>
+                                    </div>
+                                </li>
+                                <li draggable="true" class="cursor-grab task-item w-full p-4 border border-white/20 text-white rounded-xl">
+                                    <h2 class="mb-2">Lorem ipsum dolor sit.</h2>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-6 h-6 rounded-full bg-white"></div>
+                                        <span class="text-xs">Ahmed Mohamed 2</span>
+                                    </div>
+                                </li>
+                                <li draggable="true" class="cursor-grab task-item w-full p-4 border border-white/20 text-white rounded-xl">
+                                    <h2 class="mb-2">Lorem ipsum dolor sit.</h2>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-6 h-6 rounded-full bg-white"></div>
+                                        <span class="text-xs">Ahmed Mohamed 3</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="in-progress p-2 rounded-xl bg-[#1b2028] min-h-40">
+                            <div class="flex items-center gap-2 mb-4">
+                                <div class="label flex p-1 px-2 bg-[#376292] rounded-full items-center w-fit gap-2 ">
+                                    <div class="w-2 h-2  bg-[#2883de] rounded-full"></div>
+                                    <span class="text-xs text-white">In Progress</span>
+                                </div>
+                                <span class="in-progress-items-count text-white text-xs">0</span>
+                            </div>
+                            <ul class="flex flex-col gap-2 min-h-full" id="in-progress-zone"></ul>
+                        </div>
+                        <div class="done p-2 rounded-xl bg-[#1c211d] min-h-40">
+                            <div class="flex items-center gap-2 mb-4">
+                                <div class="label flex p-1 px-2 bg-[#3b6c4e] rounded-full items-center w-fit gap-2 ">
+                                    <div class="w-2 h-2  bg-[#46a171] rounded-full"></div>
+                                    <span class="text-xs text-white">Done</span>
+                                </div>
+                                <span class="done-items-count text-white text-xs">0</span>
+                            </div>
+                            <ul class="flex flex-col gap-2 min-h-full" id="done-zone"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <script src="./scripts/dashboard.js"></script>
+    </body>
+
+</html>
